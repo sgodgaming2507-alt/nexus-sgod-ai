@@ -1,4 +1,3 @@
-
 name: Build NEXUS SGOD APK
 
 on:
@@ -31,9 +30,19 @@ jobs:
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          cmdline-tools-version: '11.0'
+          api-level: 35
+          build-tools-version: '35.0.0'
 
       - name: Build APK
-        run: gradle assembleDebug
+        run: |
+          if [ -f "./gradlew" ]; then
+            chmod +x ./gradlew
+            ./gradlew assembleDebug
+          else
+            gradle assembleDebug
+          fi
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
